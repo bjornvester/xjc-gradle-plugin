@@ -17,4 +17,5 @@ interface XjcExtensionGroup {
     val bindingFiles: ConfigurableFileCollection
     val options: ListProperty<String>
     val markGenerated: Property<Boolean>
+    val maxHeapSize: Property<String>
 }

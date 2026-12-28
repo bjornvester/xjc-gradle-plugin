@@ -21,6 +21,7 @@ open class XjcExtension @Inject constructor(objects: ObjectFactory, layout: Proj
     override val bindingFiles = objects.fileCollection().from(xsdDir.asFileTree.matching { include("**/*.xjb") })
     override val options = objects.listProperty(String::class.java)
     override val markGenerated = objects.property(Boolean::class.java).convention(false)
+    override val maxHeapSize = objects.property(String::class.java)
 
     val groups: NamedDomainObjectContainer<XjcExtensionGroup> = objects.domainObjectContainer(XjcExtensionGroup::class.java)
 
@@ -36,6 +37,7 @@ open class XjcExtension @Inject constructor(objects: ObjectFactory, layout: Proj
             bindingFiles.setFrom(this@XjcExtension.bindingFiles)
             options.convention(this@XjcExtension.options)
             markGenerated.convention(this@XjcExtension.markGenerated)
+            maxHeapSize.convention(this@XjcExtension.maxHeapSize)
         }
     }
 }

@@ -71,6 +71,7 @@ class XjcPlugin : Plugin<Project> {
             generateEpisode.convention(group.generateEpisode)
             options.convention(group.options)
             markGenerated.convention(group.markGenerated)
+            maxHeapSize.convention(group.maxHeapSize)
             outputJavaDir.convention(group.outputJavaDir)
             outputResourcesDir.convention(group.outputResourcesDir)
             xjcConfiguration.from(project.configurations.named(XJC_CONFIGURATION_NAME))
