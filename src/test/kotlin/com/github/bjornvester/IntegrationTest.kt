@@ -3,6 +3,7 @@ package com.github.bjornvester
 import org.apache.commons.io.FileUtils
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.util.GradleVersion
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
@@ -43,7 +44,7 @@ open class IntegrationTest {
         tempDir.resolve(JAVA_CONVENTIONS_FILE)
             .writeText(tempDir.resolve(JAVA_CONVENTIONS_FILE).readText().replace("JavaLanguageVersion.of\\(\\d+\\)".toRegex(), "JavaLanguageVersion.of($javaVersion)"))
 
-        GradleRunner
+        val result = GradleRunner
             .create()
             .forwardOutput()
             .withProjectDir(tempDir)
@@ -52,6 +53,9 @@ open class IntegrationTest {
             .withGradleVersion(gradleVersion)
             .withDebug(isDebuggerAttached())
             .build()
+
+        // The info log contains the command line of the worker processes
+        assertTrue(result.output.contains("-Xmx768m"), "Expected an XJC worker process with the configured maxHeapSize")
     }
 
     private fun copyIntegrationTestProject(tempDir: File) {

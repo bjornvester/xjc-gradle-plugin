@@ -22,6 +22,7 @@ tasks.test {
 xjc {
     xjcVersion.set("3.0.2")
     addCompilationDependencies.set(false)
+    maxHeapSize.set("768m") // Verified in IntegrationTest
 
     groups {
         register("group1") {

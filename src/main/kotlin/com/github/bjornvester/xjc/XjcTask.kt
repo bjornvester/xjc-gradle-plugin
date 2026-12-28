@@ -64,6 +64,12 @@ open class XjcTask @Inject constructor(
     @get:Input
     val markGenerated: Property<Boolean> = objectFactory.property(Boolean::class.java).convention(getXjcExtension().markGenerated)
 
+    /**
+     * The maximum heap size of the worker process running XJC. It is internal as it does not affect the generated code.
+     */
+    @get:Internal
+    val maxHeapSize: Property<String> = objectFactory.property(String::class.java).convention(getXjcExtension().maxHeapSize)
+
     @get:OutputDirectory
     val outputJavaDir: DirectoryProperty = objectFactory.directoryProperty().convention(getXjcExtension().outputJavaDir)
 
@@ -132,6 +138,9 @@ open class XjcTask @Inject constructor(
                 "javax.xml.validation.SchemaFactory:http://www.w3.org/2001/XMLSchema" to "org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory",
                 "javax.xml.accessExternalSchema" to "all"
             )
+            // Leaves the Gradle default (512 MB) in place if not set
+            forkOptions.maxHeapSize = maxHeapSize.orNull
+
             if (logger.isDebugEnabled) {
                 // This adds debugging information on the XJC method used to find and load services (plugins)
                 forkOptions.systemProperties["com.sun.tools.xjc.Options.findServices"] = ""

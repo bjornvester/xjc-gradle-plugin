@@ -60,6 +60,7 @@ Here is a list of all available properties:
 | generateEpisode            | Provider\<Boolean>         | false                                                  | If true, generates an Episode file for the generated Java classes.                                                                                                                                            |
 | markGenerated              | Provider\<Boolean>         | false                                                  | If true, marks the generated code with the annotation `@javax.annotation.Generated`.                                                                                                                          |
 | options                    | ListProperty\<String>      | \[empty\]                                              | Options to pass to either the XJC core, or to third party plugins in the `xjcPlugins` configuration                                                                                                           |
+| maxHeapSize                | Provider\<String>          | \[not set\]                                            | The maximum heap size of the process running XJC, e.g. "2g".<br>If empty, the Gradle default (512 MB) is used. See below for details.                                                                         |
 | groups                     | NamedDomainObjectContainer | \[empty\]                                              | Allows you to group a set of XSDs and generate sources with different configurations. Requires Gradle 7.0 or higher. See below for details.                                                                   |
 | addCompilationDependencies | Provider\<Boolean>         | true                                                   | Adds dependencies to the `implementation` configuration for compiling the generated sources. These includes `jakarta.xml.bind:jakarta.xml.bind-api` and possibly `jakarta.annotation:jakarta.annotation-api`. |
 
@@ -166,6 +167,19 @@ If this is the case for you, and you want to use UTF-8, you could export an envi
 
 ```shell script
 export LANG=C.UTF-8
+```
+
+### Increasing the memory available to XJC
+
+XJC runs in a separate worker process, which by default gets a maximum heap size of 512 MB from Gradle.
+Note that `org.gradle.jvmargs` only affects the Gradle daemon and not this process.
+If you compile a large set of schemas and get a `Java heap space` error, or if the task is very slow, increase it with
+the `maxHeapSize` property:
+
+```kotlin
+xjc {
+    maxHeapSize.set("2g")
+}
 ```
 
 ### Enabling the use of the @Generated annotation
